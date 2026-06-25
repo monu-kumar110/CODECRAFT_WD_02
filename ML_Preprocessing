@@ -1,0 +1,165 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+
+data = {
+    "experience":[300,600,900,1500],
+    "salary":[1000,1500,2000,3000]
+}
+# data frame
+df = pd.DataFrame(data)
+print(df)
+
+# standard scaler
+scaler = StandardScaler()
+df['experience'] = scaler.fit_transform(df[['experience']]) # 2d
+print(df)
+
+# split data exp-> x | sal -> y
+X = df['experience'] # capital X
+y = df['salary']
+
+print(X)
+print(y)
+
+# graph plot
+     
+   experience  salary
+0         300    1000
+1         600    1500
+2         900    2000
+3        1500    3000
+   experience  salary
+0   -1.183216    1000
+1   -0.507093    1500
+2    0.169031    2000
+3    1.521278    3000
+0   -1.183216
+1   -0.507093
+2    0.169031
+3    1.521278
+Name: experience, dtype: float64
+0    1000
+1    1500
+2    2000
+3    3000
+Name: salary, dtype: int64
+
+# data split training testing
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+
+data = "https://raw.githubusercontent.com/rajendra0968jangid/Ds-Arya/main/extended_salary_data.csv"
+
+df = pd.read_csv(data)
+# print(df)
+
+# split data
+X = df[['experience']] # capital X -> 2d
+y = df['salary']
+
+# train test split
+x_train,x_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42)
+print("x train: ",x_train )
+print("x test: ",x_test)
+print("y train: ", y_train)
+print("y test: ", y_test)
+     
+x train:       experience
+55        17100
+22         7200
+76        23400
+44        13800
+72        22200
+..          ...
+71        21900
+14         4800
+92        28200
+51        15900
+102       31200
+
+[83 rows x 1 columns]
+x test:      experience
+30        9600
+65       20100
+64       19800
+53       16500
+45       14100
+93       28500
+91       27900
+47       14700
+10        3600
+0          300
+18        6000
+31        9900
+88       27000
+95       29100
+77       23700
+4         1800
+80       24600
+33       10500
+12        4200
+26        8400
+98       30000
+y train:  55     29000
+22     12500
+76     39500
+44     23500
+72     37500
+       ...  
+71     37000
+14      8500
+92     47500
+51     27000
+102    52500
+Name: salary, Length: 83, dtype: int64
+y test:  30    16500
+65    34000
+64    33500
+53    28000
+45    24000
+93    48000
+91    47000
+47    25000
+10     6500
+0      1000
+18    10500
+31    17000
+88    45500
+95    49000
+77    40000
+4      3500
+80    41500
+33    18000
+12     7500
+26    14500
+98    50500
+Name: salary, dtype: int64
+
+# simple linear reg | prediction
+from sklearn.linear_model import LinearRegression
+
+# model fit
+model = LinearRegression()
+model.fit(x_train,y_train) # 2d
+
+# input from user
+user = int(input("Enter your Experience: "))
+# model prediction
+
+new_data = {
+    "experience":[user]
+}
+
+df1 = pd.DataFrame(new_data)
+print(df1)
+pred_data = model.predict(df1)
+print(pred_data[0])
+     
+Enter your Experience: 5000
+   experience
+0        5000
+8833.333333333343
